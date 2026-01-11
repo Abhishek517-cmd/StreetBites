@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF‑8">
+  <meta name="viewport" content="width=device-width, initial‑scale=1.0">
+  <title>Register – StreetBites</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{background:#f8f9fa;color:#333;}
+    header{background:#ff6347;color:white;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;}
+    .menu-icon{font-size:24px;cursor:pointer;}
+    .logo{font-size:22px;font-weight:bold;text-align:center;flex:1;}
+    nav{display:flex;gap:15px;align-items:center;}
+    nav a{color:white;text-decoration:none;font-size:16px;display:flex;align-items:center;}
+    nav a i{margin-right:5px;}
+
+    .form-container{max-width:400px;margin:60px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    h2{text-align:center;margin-bottom:20px;}
+    form{display:flex;flex-direction:column;gap:15px;}
+    input{padding:10px;border:1px solid #ccc;border-radius:5px;font-size:16px;}
+    button{background:#ff6347;color:white;border:none;padding:12px;border-radius:5px;cursor:pointer;font-size:16px;}
+    .footer-text{text-align:center;margin-top:15px;font-size:14px;color:#555;}
+    .footer-text a{color:#fff;text-decoration:none;font-weight:bold;}
+    .message{text-align:center;font-size:14px;margin-top:10px;color:red;}
+  </style>
+</head>
+<body>
+  <header>
+    <i class="fas fa-bars menu-icon"></i>
+    <div class="logo">StreetBite</div>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i>Home</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i>Cart</a>
+      <a href="wishlist.html"><i class="fas fa-heart"></i>Wishlist</a>
+      <a href="login.html"><i class="fas fa-user"></i>Login</a>
+      <a href="seller.html"><i class="fas fa-store"></i>Become a Seller</a>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <input type="text" id="regUsername" placeholder="Username" required>
+      <input type="email" id="regEmail" placeholder="Email" required>
+      <input type="password" id="regPassword" placeholder="Password" required>
+      <input type="password" id="regConfirm" placeholder="Confirm Password" required>
+      <button type="submit">Create Account</button>
+    </form>
+    <div class="footer-text">
+      Already have an account? <a href="login.html">Log in here</a>
+    </div>
+    <div class="message" id="regMsg"></div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').onsubmit = e => {
+      e.preventDefault();
+      const u = document.getElementById('regUsername').value;
+      const email = document.getElementById('regEmail').value;
+      const p = document.getElementById('regPassword').value;
+      const c = document.getElementById('regConfirm').value;
+      const msg = document.getElementById('regMsg');
+      if (p !== c) {
+        msg.style.color='red';
+        msg.textContent='Passwords do not match.';
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem('users')||'[]');
+      if (users.some(uobj=>uobj.email===email)) {
+        msg.style.color='red';
+        msg.textContent='Email already registered.';
+        return;
+      }
+      users.push({ username:u, email, password:p });
+      localStorage.setItem('users',JSON.stringify(users));
+      msg.style.color='green';
+      msg.textContent='Registered successfully! Redirecting...';
+      setTimeout(()=>window.location.href='login.html',1500);
+    };
+  </script>
+</body>
+</html>

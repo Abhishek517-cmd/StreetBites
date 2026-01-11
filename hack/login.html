@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – StreetBites</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{background:#f8f9fa;color:#333;}
+    header{background:#ff6347;color:white;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;}
+    .menu-icon{font-size:24px;cursor:pointer;}
+    .logo{font-size:22px;font-weight:bold;text-align:center;flex:1;}
+    nav{display:flex;gap:15px;align-items:center;}
+    nav a{color:white;text-decoration:none;font-size:16px;display:flex;align-items:center;}
+    nav a i{margin-right:5px;}
+    .form-container{max-width:400px;margin:60px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    h2{text-align:center;margin-bottom:20px;}
+    form{display:flex;flex-direction:column;gap:15px;}
+    input{padding:10px;border:1px solid #ccc;border-radius:5px;font-size:16px;}
+    button{background:#ff6347;color:white;border:none;padding:12px;border-radius:5px;cursor:pointer;font-size:16px;}
+    .footer-text{text-align:center;margin-top:15px;font-size:14px;color:#555;}
+    .footer-text a{color:#fff;text-decoration:none;font-weight:bold;}
+    .message{text-align:center;font-size:14px;margin-top:10px;color:red;}
+    .forgot{font-size:14px;text-align:right;}
+    .forgot a{color:#ff6347;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <header>
+    <i class="fas fa-bars menu-icon"></i>
+    <div class="logo">StreetBite</div>
+    <nav>
+      <a href="index.html"><i class="fas fa-home"></i>Home</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i>Cart</a>
+      <a href="wishlist.html"><i class="fas fa-heart"></i>Wishlist</a>
+      <a href="login.html"><i class="fas fa-user"></i>Login</a>
+      <a href="seller.html"><i class="fas fa-store"></i>Become a Seller</a>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <div class="forgot"><a href="forgot-password.html">Forgot Password?</a></div>
+      <button type="submit">Log In</button>
+    </form>
+    <div class="footer-text">
+      Don't have an account? <a href="register.html">Register here</a>
+    </div>
+    <div class="message" id="loginMsg"></div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').onsubmit = e => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPassword').value;
+      const users = JSON.parse(localStorage.getItem('users')||'[]');
+      const found = users.find(u=>u.email===email && u.password===pass);
+      const msg = document.getElementById('loginMsg');
+      if (found) {
+        msg.style.color='green'; msg.textContent='Login successful!';
+      } else {
+        msg.style.color='red'; msg.textContent="Invalid credentials or no account found.";
+      }
+    };
+  </script>
+</body>
+</html>
